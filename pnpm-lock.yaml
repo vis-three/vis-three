@@ -849,6 +849,9 @@ importers:
       '@vis-three/module-curve':
         specifier: workspace:^
         version: link:curve
+      '@vis-three/module-effector':
+        specifier: workspace:^
+        version: link:effector
       '@vis-three/module-geometry':
         specifier: workspace:^
         version: link:geometry
@@ -1029,6 +1032,18 @@ importers:
       '@vis-three/tdcm':
         specifier: workspace:^
         version: link:../../../tdcm
+
+  packages/library/module/effector:
+    dependencies:
+      '@vis-three/module-object':
+        specifier: workspace:^
+        version: link:../object
+      '@vis-three/tdcm':
+        specifier: workspace:^
+        version: link:../../../tdcm
+      '@vis-three/utils':
+        specifier: workspace:^
+        version: link:../../../utils
 
   packages/library/module/geometry:
     dependencies:
@@ -7889,6 +7904,7 @@ packages:
   /image-size@0.5.5:
     resolution: {integrity: sha512-6TDAlDPZxUFCv+fuOkIoXT/V/f3Qbq8e37p+YOiYrUv3v9cc3/6x78VdfPgFVaB9dZYeLUfKgHRebpkm/oP2VQ==}
     engines: {node: '>=0.10.0'}
+    deprecated: Please migrate to image-size@2.x
     hasBin: true
     requiresBuild: true
     dev: true

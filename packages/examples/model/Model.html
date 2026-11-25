@@ -67,23 +67,44 @@
         .getLoader("glb")
         .dracoLoader.setDecoderPath(import.meta.env.BASE_URL + "/draco/gltf/");
 
-      engine.loadResourcesAsync(["model/glb/LittlestTokyo.glb"]).then((res) => {
-        const model = generateConfig("LoadModel", {
-          url: "model/glb/LittlestTokyo.glb.scene",
-          position: {
-            y: 30,
-          },
-          scale: {
-            x: 0.1,
-            y: 0.1,
-            z: 0.1,
-          },
+      engine
+        .loadResourcesAsync([
+          "model/glb/LittlestTokyo.glb",
+          "model/glb/MaterialsVariantsShoe/MaterialsVariantsShoe.gltf",
+        ])
+        .then((res) => {
+          const model = generateConfig("LoadModel", {
+            url: "model/glb/LittlestTokyo.glb.scene",
+            position: {
+              y: 30,
+            },
+            scale: {
+              x: 0.1,
+              y: 0.1,
+              z: 0.1,
+            },
+          });
+
+          engine.applyConfig(model);
+
+          scene.children.push(model.vid);
+
+          const model1 = generateConfig("LoadModel", {
+            url: "model/glb/MaterialsVariantsShoe/MaterialsVariantsShoe.gltf.scene",
+            position: {
+              x: 30,
+            },
+            scale: {
+              x: 30,
+              y: 30,
+              z: 30,
+            },
+          });
+
+          engine.applyConfig(model1);
+
+          scene.children.push(model1.vid);
         });
-
-        engine.applyConfig(model);
-
-        scene.children.push(model.vid);
-      });
       console.log(engine);
       window.engine = engine;
     </script>

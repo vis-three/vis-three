@@ -31,6 +31,7 @@ import reflector from "@vis-three/module-reflector";
 import water from "@vis-three/module-water";
 import particle from "@vis-three/module-particle";
 import model from "@vis-three/module-model";
+import effector from "@vis-three/module-effector";
 
 export {
   animation,
@@ -66,6 +67,7 @@ export {
   water,
   particle,
   model,
+  effector,
 };
 
 export const modules = [
@@ -102,6 +104,7 @@ export const modules = [
   water,
   particle,
   model,
+  effector,
 ];
 
 export {

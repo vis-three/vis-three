@@ -29,6 +29,7 @@ export type SolidObjectCommandParameters = CommandParameters<
   Object3D,
   EngineSupport,
   Compiler<EngineSupport>,
+  Record<string, object>,
   Model<SolidObjectConfig, Object3D> & Readonly<SolidObjectShared>
 >;
 

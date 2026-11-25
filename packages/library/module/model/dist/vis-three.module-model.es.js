@@ -1,6 +1,6 @@
-import { defineModule as s, SUPPORT_LIFE_CYCLE as l } from "@vis-three/tdcm";
+import { defineModule as i, SUPPORT_LIFE_CYCLE as l } from "@vis-three/tdcm";
 import { getObjectConfig as d, defineObjectModel as u, ObjectRule as f } from "@vis-three/module-object";
-import { Box3 as i, Object3D as m } from "three";
+import { Box3 as s, Object3D as m } from "three";
 import { clone as p } from "three/examples/jsm/utils/SkeletonUtils.js";
 const y = function() {
   return Object.assign(d(), {
@@ -8,36 +8,36 @@ const y = function() {
     raw: !1
   });
 };
-function b(r, n) {
-  this.boundingBox.copy(this.cacheBox).applyMatrix4(this.matrixWorld), r.ray.intersectsBox(this.boundingBox) && n.push({
+function b(r, a) {
+  this.boundingBox.copy(this.cacheBox).applyMatrix4(this.matrixWorld), r.ray.intersectsBox(this.boundingBox) && a.push({
     distance: r.ray.origin.distanceTo(this.position),
     object: this,
     point: this.position
   });
 }
-const x = () => {
-}, g = (r) => {
-  const n = p(r);
-  return n.traverse((o) => {
+const M = () => {
+}, x = (r) => {
+  const a = p(r);
+  return a.traverse((o) => {
     const e = o;
     if (e.geometry && (e.geometry = e.geometry.clone()), e.material) {
-      const a = (t) => {
-        for (const c of Object.keys(t))
-          typeof t[c] == "object" && t[c] !== null && t[c].isTexture && (t[c] = t[c].clone());
+      const c = (t) => {
+        for (const n of Object.keys(t))
+          typeof t[n] == "object" && t[n] !== null && t[n].isTexture && (t[n] = t[n].clone());
       };
       if (Array.isArray(e.material)) {
         e.material = e.material.map((t) => t.clone());
         for (const t of e.material)
-          a(t);
+          c(t);
       } else
-        e.material = e.material.clone(), a(e.material);
+        e.material = e.material.clone(), c(e.material);
     }
-  }), n;
+  }), a;
 };
-function j(r, n) {
-  const o = g(r);
-  return o.type = "Model", o.cacheBox = new i(), o.boundingBox = new i(), o.cacheBox.setFromObject(o, !0), o.traverse((e) => {
-    e.raycast = x;
+function g(r, a) {
+  const o = x(r);
+  return o.type = "Model", o.cacheBox = new s(), o.boundingBox = new s(), o.cacheBox.setFromObject(o, !0), o.traverse((e) => {
+    e.raycast = M;
   }), o.raycast = b, o;
 }
 const h = u((r) => ({
@@ -53,20 +53,23 @@ const h = u((r) => ({
       }
     }
   },
-  create({ model: n, config: o, engine: e }) {
-    const a = e.resourceManager.resourceMap.get(o.url) || new m(), t = j(a, o.raw);
+  create({ model: a, config: o, engine: e }) {
+    e.resourceManager.resourceMap.has(o.url) || console.error(
+      `LoadModelModel: can not found url in resourceManager: ${o.url}`
+    );
+    const c = e.resourceManager.resourceMap.get(o.url) || new m(), t = g(c, o.raw);
     return r.create({
-      model: n,
+      model: a,
       target: t,
       config: o,
       filter: {},
       engine: e
     }), t;
   },
-  dispose({ target: n }) {
-    r.dispose({ target: n });
+  dispose({ target: a }) {
+    r.dispose({ target: a });
   }
-})), C = s({
+})), L = i({
   type: "model",
   object: !0,
   rule: f,
@@ -74,5 +77,5 @@ const h = u((r) => ({
   lifeOrder: l.THREE
 });
 export {
-  C as default
+  L as default
 };

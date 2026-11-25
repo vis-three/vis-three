@@ -1,6 +1,6 @@
 {
   "name": "@vis-three/library-module",
-  "version": "0.7.3",
+  "version": "0.8.0",
   "description": "vis-three module library",
   "main": "index.js",
   "module": "index.js",
@@ -23,6 +23,7 @@
     "@vis-three/module-css2d": "workspace:^",
     "@vis-three/module-css3d": "workspace:^",
     "@vis-three/module-curve": "workspace:^",
+    "@vis-three/module-effector": "workspace:^",
     "@vis-three/module-geometry": "workspace:^",
     "@vis-three/module-group": "workspace:^",
     "@vis-three/module-helper": "workspace:^",

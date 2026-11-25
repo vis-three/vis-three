@@ -1,6 +1,6 @@
-import { defineModule as i, SUPPORT_LIFE_CYCLE as a } from "@vis-three/tdcm";
+import { defineModule as a, SUPPORT_LIFE_CYCLE as u } from "@vis-three/tdcm";
 import { getObjectConfig as n, defineObjectModel as s, ObjectRule as d } from "@vis-three/module-object";
-import { Object3D as u } from "three";
+import { Object3D as i } from "three";
 const f = function() {
   return Object.assign(n(), {});
 }, b = function() {
@@ -12,7 +12,7 @@ const f = function() {
   type: "Object3D",
   config: f,
   create({ model: e, config: o, engine: c }) {
-    const r = new u();
+    const r = new i();
     return t.create({
       model: e,
       target: r,
@@ -39,7 +39,7 @@ const f = function() {
       }
     },
     create({ model: e, config: o, engine: c }) {
-      const r = c.resourceManager.resourceMap.get(o.url);
+      const r = c.resourceManager.resourceMap.get(o.url) || new i();
       return t.create({
         model: e,
         target: r,
@@ -52,12 +52,12 @@ const f = function() {
       t.dispose({ target: e });
     }
   })
-), m = i({
+), m = a({
   type: "object3D",
   object: !0,
   rule: d,
   models: [j, O],
-  lifeOrder: a.THREE
+  lifeOrder: u.THREE
 });
 export {
   m as default,

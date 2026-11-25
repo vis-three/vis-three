@@ -31,6 +31,7 @@ export type ObjectCommandParameters = CommandParameters<
   Object3D,
   EngineSupport,
   Compiler<EngineSupport>,
+  Record<string, object>,
   Model<ObjectConfig, Object3D> &
     ObjectModelContext &
     Readonly<ObjectModelShared>
@@ -40,7 +41,7 @@ export type ObjectCommandHandler = (
   this: Model<ObjectConfig, Object3D> &
     ObjectModelContext &
     Readonly<ObjectModelShared>,
-  params: ObjectCommandParameters
+  params: ObjectCommandParameters,
 ) => void;
 
 const lookAtHandler: ObjectCommandHandler = function ({
@@ -72,13 +73,13 @@ const lookAtHandler: ObjectCommandHandler = function ({
   model.toAsync((finish) => {
     const lookAtTarget = engine.compilerManager.getObjectFromModules<Object3D>(
       OBJECT_MODULE,
-      value
+      value,
     );
 
     if (!lookAtTarget) {
       if (finish) {
         console.warn(
-          `lookAt handler can not found this vid mapping object: '${value}'`
+          `lookAt handler can not found this vid mapping object: '${value}'`,
         );
       }
       return false;
@@ -109,7 +110,7 @@ const addEventHanlder: ObjectCommandHandler = function ({
 
   if (!EventGeneratorManager.has(value.name)) {
     console.warn(
-      `EventGeneratorManager: can not support this event: ${value.name}`
+      `EventGeneratorManager: can not support this event: ${value.name}`,
     );
     return;
   }
@@ -200,7 +201,7 @@ const addChildrenHanlder: ObjectCommandHandler = function ({
       if (!parentConfig) {
         if (!immediate) {
           console.warn(
-            ` can not foud object parent config in engine: ${childrenConfig.parent}`
+            ` can not foud object parent config in engine: ${childrenConfig.parent}`,
           );
         }
         return false;
@@ -213,7 +214,7 @@ const addChildrenHanlder: ObjectCommandHandler = function ({
 
     const childrenObject = engine.compilerManager.getObjectFromModules(
       OBJECT_MODULE,
-      value
+      value,
     ) as Object3D;
 
     if (!childrenObject) {
@@ -241,7 +242,7 @@ const removeChildrenHandler: ObjectCommandHandler = function ({
 }) {
   const childrenObject = engine.compilerManager.getObjectFromModules(
     OBJECT_MODULE,
-    value
+    value,
   ) as Object3D;
 
   if (!childrenObject) {

@@ -1,6 +1,6 @@
 {
   "name": "@vis-three/module-reflector",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "vis-three reflector module",
   "main": "dist/vis-three.module-reflector.umd.js",
   "module": "dist/vis-three.module-reflector.es.js",

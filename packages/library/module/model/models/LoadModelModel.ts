@@ -15,6 +15,11 @@ export default defineObjectModel<LoadModelConfig, Model>((objectModel) => ({
     },
   },
   create({ model, config, engine }) {
+    if (!engine.resourceManager.resourceMap.has(config.url)) {
+      console.error(
+        `LoadModelModel: can not found url in resourceManager: ${config.url}`,
+      );
+    }
     const object =
       engine.resourceManager.resourceMap.get(config.url) || new Object3D();
 

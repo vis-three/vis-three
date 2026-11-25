@@ -31,7 +31,8 @@ import reflector from "@vis-three/module-reflector";
 import water from "@vis-three/module-water";
 import particle from "@vis-three/module-particle";
 import model from "@vis-three/module-model";
-export { animation, camera, controls, css2D, css3D, geometry, group, light, line, material, mesh, modifier, object3d, pass, points, renderer, scene, sprite, texture, path, shape, curve, helper, bone, skeleton, skinnedMesh, animationClip, animationAction, constraintor, reflector, water, particle, model, };
+import effector from "@vis-three/module-effector";
+export { animation, camera, controls, css2D, css3D, geometry, group, light, line, material, mesh, modifier, object3d, pass, points, renderer, scene, sprite, texture, path, shape, curve, helper, bone, skeleton, skinnedMesh, animationClip, animationAction, constraintor, reflector, water, particle, model, effector, };
 export const modules = [
     animation,
     camera,
@@ -66,6 +67,7 @@ export const modules = [
     water,
     particle,
     model,
+    effector,
 ];
 export { EventGeneratorManager, } from "@vis-three/module-object";
 export { AniScriptGeneratorManager } from "@vis-three/module-animation";
